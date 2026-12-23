@@ -1,2 +1,4 @@
-# DuckDB + dbt. O acesso ao GCS (extensão httpfs/chave HMAC ou fsspec) será fixado depois de validado.
+# DuckDB + dbt. O acesso ao GCS é por fsspec (gcsfs) com a credencial padrão do Google (ADC):
+# no Actions, vem da Workload Identity Federation; localmente, de `gcloud auth application-default login`.
 dbt-duckdb>=1.11,<1.12
+gcsfs

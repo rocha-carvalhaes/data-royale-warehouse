@@ -7,3 +7,10 @@ data_royale_warehouse:
       # O arquivo .duckdb não sobrevive entre execuções do Actions; o estado fica em Parquet no bucket.
       path: "{{ env_var('DUCKDB_PATH', ':memory:') }}"
       threads: 2
+      # Onde os modelos `external` gravam. Em produção: gcs://data-royale-warehouse (bucket privado).
+      external_root: "{{ env_var('WAREHOUSE_ROOT', './_local') }}"
+      # gcs:// via fsspec, com a credencial padrão do Google (sem chave HMAC e sem chave JSON).
+      filesystems:
+        - fs: gcs
+          project: clash-royale-ingestion
+          token: google_default
