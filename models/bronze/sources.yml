@@ -11,4 +11,10 @@ sources:
       layout: "bronze/clash_royale/battlelog/dt=*/hr=*/tag=*/*.json.gz"
     tables:
       - name: battlelog
-        description: Objetos do battlelog; a mesma batalha aparece em várias consultas (a API devolve ~30).
+        description: >
+          Objetos do battlelog de UMA partição (vars `dt` e `hr`). A mesma batalha aparece em várias
+          consultas (a API devolve as últimas batalhas). `dt`, `hr` e `tag` vêm do caminho (Hive).
+        meta:
+          external_location: >-
+            read_json_auto('gcs://{{ var("bronze_bucket") }}/bronze/clash_royale/battlelog/dt={{ var("dt") }}/hr={{ var("hr") }}/*/*.json.gz',
+            compression='gzip', union_by_name=true, hive_partitioning=true)

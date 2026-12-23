@@ -12,6 +12,12 @@ clean-targets: ["target", "dbt_packages"]
 #   bronze: JSON bruto no GCS, só leitura (fonte, não é modelo);
 #   silver: Parquet particionado por data, incremental por partição `dt=`;
 #   gold: marts agregados em Parquet.
+vars:
+  bronze_bucket: clash-royale-raw-battlelog
+  # Partição a processar (UTC), como no caminho do bronze: dt=YYYY-MM-DD/hr=HH. Defaults só para o `dbt parse`.
+  dt: "1970-01-01"
+  hr: "00"
+
 models:
   data_royale_warehouse:
     silver:
