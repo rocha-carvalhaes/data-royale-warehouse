@@ -19,6 +19,8 @@ Warehouse do Data Royale (dbt + DuckDB no GitHub Actions; silver e gold em Parqu
 bronze (fonte) → silver (batalhas, participantes, cartas dos decks; Parquet particionado por data, incremental por partição `dt=`, deduplicado por `battle_id`) → gold (resumo por jogador e marts das perguntas da #17).
 
 ## Convenções
+- **Comece por `docs/estado.md`**: estado, decisões, achados e próximos passos. Sessões sem acesso ao GCP (celular) só rodam o dbt contra o GCP pelo workflow `dbt (manual)`.
+- Sem abreviações em nomes de recursos, variáveis e arquivos (`clash-royale-...`, nunca `cr-...`); se encontrar um nome abreviado, aponte e proponha renomear.
 - Código, comentários, mensagens de commit e documentação em português; identificadores em inglês; colunas em `snake_case` sem abreviação.
 - Mudanças em GCP (permissões, APIs, buckets) são registradas em `docs/mudancas-gcp.md` do repositório de ingestão, com como investigar e desfazer.
 - Trabalho novo é registrado nas issues do repositório de ingestão (`rocha-carvalhaes/data-royale-ingestion`, guarda-chuva #17) até este repositório ter as próprias. Commits citam `Refs rocha-carvalhaes/data-royale-ingestion#17`.
