@@ -1,0 +1,2 @@
+# DuckDB + dbt. O acesso ao GCS (extensão httpfs/chave HMAC ou fsspec) será fixado depois de validado.
+dbt-duckdb>=1.11,<1.12

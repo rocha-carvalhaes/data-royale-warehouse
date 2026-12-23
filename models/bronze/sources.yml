@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: >
+      Resposta bruta do battlelog da API, gzip, um objeto por consulta que trouxe batalha nova.
+      Bucket privado e write-once (este projeto só lê). Contém todos os jogadores coletados,
+      inclusive adversários, sem pseudonimização: nada daqui pode ir para um bucket público.
+    meta:
+      # gs://<bucket>/bronze/clash_royale/battlelog/dt=YYYY-MM-DD/hr=HH/tag=<TAG>/<fetch_id>.json.gz (UTC)
+      layout: "bronze/clash_royale/battlelog/dt=*/hr=*/tag=*/*.json.gz"
+    tables:
+      - name: battlelog
+        description: Objetos do battlelog; a mesma batalha aparece em várias consultas (a API devolve ~30).
