@@ -1,0 +1,20 @@
+name: data_royale_warehouse
+version: "0.1.0"
+config-version: 2
+profile: data_royale_warehouse
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: target
+clean-targets: ["target", "dbt_packages"]
+
+# Camadas (decisão de 2026-12-23, issue rocha-carvalhaes/data-royale-ingestion#17):
+#   bronze: JSON bruto no GCS, só leitura (fonte, não é modelo);
+#   silver: Parquet particionado por data, incremental por partição `dt=`;
+#   gold: marts agregados em Parquet.
+models:
+  data_royale_warehouse:
+    silver:
+      +materialized: table
+    gold:
+      +materialized: table

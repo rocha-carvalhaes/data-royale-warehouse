@@ -1,0 +1,9 @@
+# Sem segredo aqui: tudo vem do ambiente. Use `dbt ... --profiles-dir .`.
+data_royale_warehouse:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      # O arquivo .duckdb não sobrevive entre execuções do Actions; o estado fica em Parquet no bucket.
+      path: "{{ env_var('DUCKDB_PATH', ':memory:') }}"
+      threads: 2

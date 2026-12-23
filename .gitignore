@@ -1,0 +1,26 @@
+# Este repositório é PÚBLICO: nunca versionar dado, amostra do bronze, segredo ou saída do dbt.
+# Dados (bronze, silver, gold e qualquer amostra)
+*.duckdb
+*.duckdb.wal
+*.parquet
+*.csv
+*.json
+*.json.gz
+*.gz
+amostras/
+# dbt
+target/
+dbt_packages/
+logs/
+# Segredos e ambiente
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.user.yml
