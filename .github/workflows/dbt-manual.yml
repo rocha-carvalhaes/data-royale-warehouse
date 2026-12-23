@@ -46,6 +46,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: dbt run
-        run: dbt run --profiles-dir . --select $SELECAO --vars "{dt: \"$DT\", hr: \"$HR\"}"
+        run: |
+          dbt run --profiles-dir . --select $SELECAO --vars "{dt: \"$DT\", hr: \"$HR\"}"
       - name: Objetos gravados (só caminho e tamanho)
         run: gcloud storage ls -l -r "$WAREHOUSE_ROOT/**"
