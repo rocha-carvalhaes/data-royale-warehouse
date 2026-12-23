@@ -20,7 +20,10 @@ vars:
 
 models:
   data_royale_warehouse:
+    # Parquet no bucket do warehouse. Sem `location`, cada modelo grava em {external_root}/<modelo>.parquet.
     silver:
-      +materialized: table
+      +materialized: external
+      +format: parquet
     gold:
-      +materialized: table
+      +materialized: external
+      +format: parquet

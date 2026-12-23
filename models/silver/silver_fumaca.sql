@@ -4,8 +4,6 @@
   Não imprime nem seleciona nome de jogador. Rodar: dbt run --select silver_fumaca --vars '{dt: "AAAA-MM-DD", hr: "HH"}'
 #}
 {{ config(
-    materialized='external',
-    format='parquet',
     location=env_var('WAREHOUSE_ROOT', './_local') ~ '/_teste/silver_fumaca.parquet'
 ) }}
 
