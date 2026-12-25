@@ -1,0 +1,50 @@
+version: 2
+
+models:
+  - name: silver_battles
+    description: >
+      Uma linha por batalha única da partição do bronze (`bronze_dt`, `bronze_hr`). Cada partição tem o próprio
+      arquivo Parquet; a mesma batalha aparece em partições diferentes (a API devolve as últimas batalhas a cada
+      consulta), então a unicidade entre partições é resolvida na leitura/gold (docs/silver.md).
+    columns:
+      - name: battle_id
+        description: SHA-256 (16 hex) de horário e tags ordenadas, sem segredo. Único dentro da partição.
+        data_tests: [unique, not_null]
+      - name: battle_time
+        description: Início da batalha (UTC).
+        data_tests: [not_null]
+      - name: winner_side
+        description: Lado vencedor pelas coroas do primeiro jogador de cada lado; nulo se faltar o dado.
+        data_tests:
+          - accepted_values:
+              arguments: {values: [team, opponent, draw]}
+              config: {where: "winner_side is not null"}
+
+  - name: silver_participants
+    description: >
+      Um jogador em uma batalha (os dois lados). Sem nome de jogador. `result` é do ponto de vista do jogador.
+    columns:
+      - name: battle_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('silver_battles'), field: battle_id}}
+      - name: player_tag
+        data_tests: [not_null]
+      - name: side
+        data_tests:
+          - accepted_values: {arguments: {values: [team, opponent]}}
+      - name: result
+        data_tests:
+          - accepted_values:
+              arguments: {values: [win, loss, draw]}
+              config: {where: "result is not null"}
+
+  - name: silver_deck_cards
+    description: Uma carta de um baralho (jogador × batalha). Custo de elixir e raridade não vêm do battlelog.
+    columns:
+      - name: battle_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('silver_battles'), field: battle_id}}
+      - name: card_id
+        data_tests: [not_null]

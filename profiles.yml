@@ -14,3 +14,9 @@ data_royale_warehouse:
         - fs: gcs
           project: clash-royale-ingestion
           token: google_default
+    # Sem GCS e sem credencial: dados sintéticos e Parquet em pasta local (testes locais e CI de PR).
+    local:
+      type: duckdb
+      path: ":memory:"
+      threads: 2
+      external_root: "{{ env_var('WAREHOUSE_ROOT', './_local') }}"
