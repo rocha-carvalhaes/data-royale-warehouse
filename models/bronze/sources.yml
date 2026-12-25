@@ -15,6 +15,13 @@ sources:
           Objetos do battlelog de UMA partição (vars `dt` e `hr`). A mesma batalha aparece em várias
           consultas (a API devolve as últimas batalhas). `dt`, `hr` e `tag` vêm do caminho (Hive).
         meta:
+          # Chaves literais do DuckDB escritas como {{ '{{' }} e {{ '}}' }}: o dbt-duckdb aplica `str.format` ao texto.
+          # Esquema explícito: campo que falta num objeto vira nulo (com `union_by_name` o campo ausente em
+          # TODA a partição quebraria o modelo), e campo novo da API é ignorado até alguém pedi-lo aqui.
+          # `bronze_root` troca a origem em testes locais e no CI (dados sintéticos, sem credencial).
           external_location: >-
-            read_json_auto('gcs://{{ var("bronze_bucket") }}/bronze/clash_royale/battlelog/dt={{ var("dt") }}/hr={{ var("hr") }}/*/*.json.gz',
-            compression='gzip', union_by_name=true, hive_partitioning=true)
+            read_json('{{ var("bronze_root", "gcs://" ~ var("bronze_bucket")) }}/bronze/clash_royale/battlelog/dt={{ var("dt") }}/hr={{ var("hr") }}/*/*.json.gz',
+            compression='gzip', hive_partitioning=true, ignore_errors=true, columns={{ '{{' }}
+            battleTime: 'VARCHAR', type: 'VARCHAR', isLadderTournament: 'BOOLEAN', deckSelection: 'VARCHAR', leagueNumber: 'BIGINT',
+            arena: 'STRUCT(id BIGINT, name VARCHAR)', gameMode: 'STRUCT(id BIGINT, name VARCHAR)',
+            team: 'STRUCT(tag VARCHAR, name VARCHAR, startingTrophies BIGINT, trophyChange BIGINT, crowns BIGINT, kingTowerHitPoints BIGINT, princessTowersHitPoints BIGINT[], elixirLeaked DOUBLE, cards STRUCT(id BIGINT, name VARCHAR, level BIGINT, evolutionLevel BIGINT)[])[]', opponent: 'STRUCT(tag VARCHAR, name VARCHAR, startingTrophies BIGINT, trophyChange BIGINT, crowns BIGINT, kingTowerHitPoints BIGINT, princessTowersHitPoints BIGINT[], elixirLeaked DOUBLE, cards STRUCT(id BIGINT, name VARCHAR, level BIGINT, evolutionLevel BIGINT)[])[]'{{ '}}' }})

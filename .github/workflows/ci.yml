@@ -17,3 +17,11 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - run: dbt parse --profiles-dir .
+      # Roda a silver inteira sobre um bronze SINTÉTICO (tags inventadas), sem GCP e sem credencial.
+      - name: dbt build sobre dados sintéticos
+        env:
+          WAREHOUSE_ROOT: ${{ runner.temp }}/warehouse
+        run: |
+          python tests/fixtures/gerar_bronze_sintetico.py "$RUNNER_TEMP/bronze"
+          for m in battles participants deck_cards; do mkdir -p "$WAREHOUSE_ROOT/silver/$m/dt=2026-01-01/hr=12"; done
+          dbt build --profiles-dir . --target local --vars "{dt: '2026-01-01', hr: '12', bronze_root: '$RUNNER_TEMP/bronze'}"

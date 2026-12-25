@@ -7,7 +7,7 @@ on:
     inputs:
       selecao:
         description: "Modelos do dbt (--select)"
-        default: silver_fumaca
+        default: stg_battlelog+
       dt:
         description: "Partição dt do bronze (AAAA-MM-DD, UTC)"
         required: true
